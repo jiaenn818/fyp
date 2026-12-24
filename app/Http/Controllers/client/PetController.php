@@ -63,13 +63,13 @@ class PetController extends Controller
 
                 $query->where(function ($q) use ($keyword, $similarTerms) {
                     $q->where('PetName', 'LIKE', "%{$keyword}%")
-                      ->orWhere('Breed', 'LIKE', "%{$keyword}%")
-                      ->orWhere('Type', 'LIKE', "%{$keyword}%");
+                        ->orWhere('Breed', 'LIKE', "%{$keyword}%")
+                        ->orWhere('Type', 'LIKE', "%{$keyword}%");
 
                     if (!empty($similarTerms)) {
                         $q->orWhereIn('PetName', $similarTerms)
-                          ->orWhereIn('Breed', $similarTerms)
-                          ->orWhereIn('Type', $similarTerms);
+                            ->orWhereIn('Breed', $similarTerms)
+                            ->orWhereIn('Type', $similarTerms);
                     }
                 });
             }
@@ -86,8 +86,8 @@ class PetController extends Controller
         }
         if ($request->filled('outlet')) {
             $query->join('outlet', 'pet.OutletID', '=', 'outlet.OutletID')
-                  ->where('outlet.City', $request->outlet)
-                  ->select('pet.*');
+                ->where('outlet.City', $request->outlet)
+                ->select('pet.*');
         }
         if ($request->filled('min_price')) {
             $query->where('Price', '>=', $request->min_price);
@@ -128,10 +128,13 @@ class PetController extends Controller
             $aSold = $a->isSold();
             $bSold = $b->isSold();
 
-            if ($aSold !== $bSold) return $aSold ? 1 : -1;
+            if ($aSold !== $bSold)
+                return $aSold ? 1 : -1;
 
-            if ($request->sort_price === 'asc') return $a->Price <=> $b->Price;
-            if ($request->sort_price === 'desc') return $b->Price <=> $a->Price;
+            if ($request->sort_price === 'asc')
+                return $a->Price <=> $b->Price;
+            if ($request->sort_price === 'desc')
+                return $b->Price <=> $a->Price;
 
             return strnatcmp($b->PetID, $a->PetID);
         })->values();
@@ -152,7 +155,7 @@ class PetController extends Controller
                     ->with('purchaseItem')->get();
 
                 // Attach scores to the recommended pets
-                $recommendedPets->each(function($pet) use ($scores) {
+                $recommendedPets->each(function ($pet) use ($scores) {
                     $pet->recommendation_score = $scores[$pet->PetID] ?? 0;
                 });
             }
@@ -161,7 +164,7 @@ class PetController extends Controller
         /* =========================
         🧠 SYNC SCORES TO MAIN LIST
         ========================== */
-        $pets->each(function($p) use ($recommendedPets) {
+        $pets->each(function ($p) use ($recommendedPets) {
             $rec = $recommendedPets->firstWhere('PetID', $p->PetID);
             if ($rec) {
                 $p->recommendation_score = $rec->recommendation_score;
@@ -223,14 +226,14 @@ class PetController extends Controller
 
     public function getRecommendations(Request $request)
     {
-                
+
         if (!Auth::check() || !Auth::user()->customer) {
             return response()->json(['success' => false, 'message' => 'Unauthorized'], 401);
         }
 
         $customerId = Auth::user()->customer->customerID;
         $recommendCount = $request->input('recommend_count', 5);
-        
+
         $recommendations = $this->fetchRecommendationsFromPython($customerId, $recommendCount);
 
         if (!empty($recommendations)) {
@@ -243,20 +246,23 @@ class PetController extends Controller
         return response()->json(['success' => false, 'message' => 'No recommendations found']);
     }
 
-        private function fetchRecommendationsFromPython($customerId, $count)
-        {
-            $pythonScript = base_path('recommender/recommend.py');
-            $python = '/var/www/html/furrytales/venv/bin/python3';
-            
-            if (!file_exists($pythonScript)) {
-                return [];
-            }
-            $command = "/var/www/html/furrytales/venv/bin/python3 /var/www/html/furrytales/recommender/recommend.py $customerId $count";
-            $output = shell_exec($command . " 2>&1");
-            $result = json_decode($output, true);
-            
-            return $result['recommendations'] ?? [];
+    private function fetchRecommendationsFromPython($customerId, $count)
+    {
+        $count = max(1, min(10, (int) $count));
+        $python = base_path('venv_win\Scripts\python.exe');
+        $script = base_path('recommender/recommend.py');
+        $command = escapeshellarg($python) . ' ' . escapeshellarg($script) . ' '
+            . escapeshellarg((string) $customerId) . ' ' . $count;
+
+        $output = shell_exec($command . ' 2>&1');
+        $result = json_decode((string) $output, true);
+
+        if (empty($result['recommendations'])) {
+            \Log::error('Recommender failed', compact('command', 'output'));
         }
+
+        return $result['recommendations'] ?? [];
+    }
 
     /* =========================
        OTHER METHODS (UNCHANGED)
@@ -307,7 +313,8 @@ class PetController extends Controller
     {
         $pet = Pet::find($id);
 
-        if (!$pet) return response()->json(['error' => 'Pet not found'], 404);
+        if (!$pet)
+            return response()->json(['error' => 'Pet not found'], 404);
 
         return response()->json([
             'PetID' => $pet->PetID,

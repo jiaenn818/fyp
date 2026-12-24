@@ -9,10 +9,11 @@ from sklearn.metrics.pairwise import cosine_similarity
 def get_recommendations(customer_id, limit=5):
     # ================= DB CONNECTION =================
     db = mysql.connector.connect(
-        host="127.0.0.1",
-        user="furryuser",
-        password="furrytales",
-        database="furrytales"
+        host="127.0.0.1",          # DB_HOST
+        port=3306,                 # DB_PORT
+        user="root",               # DB_USERNAME
+        password="",               # DB_PASSWORD
+        database="furrytales"      # DB_DATABASE
     )
     cursor = db.cursor(dictionary=True)
 
