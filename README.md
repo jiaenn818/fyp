@@ -13,6 +13,17 @@ FurryTales is a web-based platform that allows customers to browse available pet
 - HTML, CSS and JavaScript
 - Gemini AI
 
+## Project Structure
+
+The project follows the Laravel MVC architecture.
+
+- `app/Http/Controllers/client/` – Customer Side controllers developed as my primary contribution.
+- `resources/views/client/` – Customer Side user interfaces.
+- `routes/web.php` – Application routes for Customer and Admin functionalities.
+- `app/Models/` – Shared application models.
+- `database/migrations/` – Database table structures.
+- `resources/views/layouts/` – Shared application layouts.
+
 ## My Contribution – Customer Side
 
 Responsible for developing customer-facing functionalities, including:
