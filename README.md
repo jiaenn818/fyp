@@ -1,31 +1,30 @@
 # FurryTales 🐾
 
-A Laravel-based pet adoption and e-commerce platform developed as a Final Year Project (FYP).
+A Laravel-based pet e-commerce and services platform developed as a Final Year Project (FYP).
 
 ## Project Overview
 
-FurryTales allows customers to browse pets and accessories, purchase products, book pet viewing appointments and receive personalized pet recommendations.
+FurryTales is a web-based platform that allows customers to browse available pets and accessories, purchase products, book pet viewing appointments and access personalized pet recommendations.
 
 ## Technologies Used
 
 - Laravel / PHP
 - MySQL
 - HTML, CSS and JavaScript
-- Bootstrap
 - Gemini AI
 
 ## My Contribution – Customer Side
 
 Responsible for developing customer-facing functionalities, including:
 
-- **Account Management:** Registration, login, password recovery and profile management.
-- **Pet & Accessory Browsing:** Search, filtering, sorting and detailed listings.
-- **Shopping & Checkout:** Shopping cart, accessory variants, vouchers and checkout.
-- **Order Management:** Order history, status tracking and receipt generation.
-- **Pet Recommendations:** Personalized recommendations and image-based pet search.
-- **Appointment Booking:** Pet viewing reservations and appointment management.
+- **Account Management:** Customer registration, login, password recovery and profile management.
+- **Pet & Accessory Browsing:** Browse, search, filter and sort available pets and accessories.
+- **Shopping & Checkout:** Shopping cart management, accessory variants, vouchers and checkout.
+- **Order Management:** View order history, track order status and generate receipts.
+- **Pet Recommendations:** Personalized pet recommendations and image-based pet search.
+- **Appointment Booking:** Book pet viewing appointments and manage appointment history.
 - **AI Assistance:** Gemini AI-powered customer support.
-- **Customer Reviews:** Viewing and submitting product/order reviews.
+- **Customer Reviews:** View and submit reviews for completed orders.
 
 ## Project Type
 
