@@ -23,3 +23,12 @@ Homestead.json
 Homestead.yaml
 Thumbs.
 node_modules/
+
+# Python virtual environment
+venv_win/
+.venv/
+venv/
+
+# Laravel compiled views
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
