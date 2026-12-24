@@ -44,7 +44,7 @@ Route::name('client.')->group(function () {
         return view('welcome'); // Points to resources/views/welcome.blade.php
     });
 
-    
+
     // Auth Routes
     Route::get('/register', function () {
         return view('register');
@@ -141,17 +141,6 @@ Route::name('client.')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::name('admin.')->prefix('admin')->group(function () {
-    Route::get('/test/{id}', function ($id) {
-        $user = User::find($id);
-
-        if (!$user) {
-            abort(404, "UserID {$id} not found");
-        }
-
-        Auth::login($user);
-        return redirect()->route('admin.dashboard');
-    });
-
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::prefix('pet')->group(function () {
